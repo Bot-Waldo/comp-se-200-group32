@@ -4,6 +4,12 @@ on:
     branches:
       - main
   pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  code-quality: write
 
 jobs:
   run-tests:
@@ -11,6 +17,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -22,12 +30,18 @@ jobs:
         run: npm ci
 
       - name: Run tests with coverage
-        run: npx c8 --reporter=cobertura --reporter=text npm test
+        run: npx c8 --reporter=lcov --reporter=text npm test
 
-      - name: Upload coverage report
+      - name: Upload coverage report as artifact
         if: always()
-        uses: actions/upload-code-coverage@v1
+        uses: actions/upload-artifact@v4
         with:
-          file: coverage/cobertura-coverage.xml
-          language: JavaScript
-          label: Coverage
+          name: coverage-report
+          path: coverage/
+
+      - name: Upload coverage to Coveralls
+        if: always()
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.COVERALLS_REPO_TOKEN }}
+          file: coverage/lcov.info
