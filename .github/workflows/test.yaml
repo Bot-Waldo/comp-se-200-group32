@@ -2,7 +2,7 @@ name: Run tests
 on:
   push:
     branches:
-      - main
+      - "**"
   pull_request:
     branches:
       - main
@@ -33,14 +33,14 @@ jobs:
         run: npx c8 --reporter=lcov --reporter=text npm test
 
       - name: Upload coverage report as artifact
-        if: always()
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: coverage-report
           path: coverage/
 
       - name: Upload coverage to Coveralls
-        if: always()
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: coverallsapp/github-action@v2.3.8
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
