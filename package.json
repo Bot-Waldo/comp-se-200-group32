@@ -1,0 +1,26 @@
+{
+  "name": "comp-se-200-group32",
+  "version": "1.0.0",
+  "description": "Tampere University COMP.SE.200 - Software testing Autumn 2026",
+  "homepage": "https://github.com/aaro-p/comp-se-200-group32#readme",
+  "bugs": {
+    "url": "https://github.com/aaro-p/comp-se-200-group32/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaro-p/comp-se-200-group32.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha \"tests/**/*.js\""
+  },
+  "devDependencies": {
+    "mocha": "^12.0.3",
+    "mochawesome": "^8.1.1",
+    "c8": "^12.0.0",
+    "chai": "^6.3.0"
+  }
+}
