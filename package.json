@@ -17,6 +17,21 @@
   "scripts": {
     "test": "mocha \"tests/**/*.js\""
   },
+  "c8": {
+    "include": [
+      "src/filter.js",
+      "src/isObject.js",
+      "src/compact.js",
+      "src/words.js",
+      "src/get.js",
+      "src/reduce.js",
+      "src/add.js",
+      "src/ceil.js",
+      "src/capitalize.js",
+      "src/chunk.js"
+    ],
+    "all": true
+  },
   "devDependencies": {
     "mocha": "^12.0.3",
     "mochawesome": "^8.1.1",
